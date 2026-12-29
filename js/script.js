@@ -562,82 +562,51 @@ on("againBtn", "click", function () {
 
 
 /* ==========================================================================
-   8. BACKGROUND MUSIC (WebAudio Ambient Chords)
+   8. BACKGROUND MUSIC (MP3 Audio Player — assets/wedding-music.mp3)
    ========================================================================== */
-var audioCtx = null, master = null, musicTimer = null, musicOn = false, step = 0;
-var CHORDS = [
-  [261.63, 329.63, 392, 493.88],
-  [220, 261.63, 329.63, 392],
-  [174.61, 220, 261.63, 349.23],
-  [196, 246.94, 293.66, 392]
-];
+var bgAudio = $("bgAudio");
+var musicOn = false;
 
-function note(freq, when, dur, vol) {
-  var o = audioCtx.createOscillator(), g = audioCtx.createGain();
-  o.type = "triangle";
-  o.frequency.value = freq;
-  g.gain.setValueAtTime(0, when);
-  g.gain.linearRampToValueAtTime(vol, when + .08);
-  g.gain.exponentialRampToValueAtTime(.0001, when + dur);
-  o.connect(g);
-  g.connect(master);
-  o.start(when);
-  o.stop(when + dur + .1);
+function updateMusicBtn() {
+  var btn = $("musicBtn");
+  if (!btn) return;
+  btn.textContent = musicOn ? "❚❚" : "♪";
+  btn.setAttribute("aria-label", musicOn ? "Pause music" : "Play music");
 }
 
-function playBar() {
-  if (!audioCtx) return;
-  var chord = CHORDS[Math.floor(step / 4) % CHORDS.length], t = audioCtx.currentTime + .05;
-  note(chord[step % 4] * 2, t, 2.4, .055);
-  if (step % 4 === 0) {
-    note(chord[0] / 2, t, 4.5, .05);
-    note(chord[1], t, 4.5, .028);
-    note(chord[2], t, 4.5, .028);
-  }
-  step++;
+if (bgAudio) {
+  bgAudio.volume = 0.75;
+  bgAudio.addEventListener("play", function () {
+    musicOn = true;
+    updateMusicBtn();
+  });
+  bgAudio.addEventListener("pause", function () {
+    musicOn = false;
+    updateMusicBtn();
+  });
 }
 
 function startMusic() {
-  if (!cfg.music) return;
-  if (!audioCtx) {
-    var AC = window.AudioContext || window.webkitAudioContext;
-    if (!AC) return;
-    audioCtx = new AC();
-    master = audioCtx.createGain();
-    master.gain.value = .9;
-    var delay = audioCtx.createDelay(); delay.delayTime.value = .34;
-    var fb = audioCtx.createGain(); fb.gain.value = .28;
-    var wet = audioCtx.createGain(); wet.gain.value = .22;
-    master.connect(audioCtx.destination);
-    master.connect(delay);
-    delay.connect(fb);
-    fb.connect(delay);
-    delay.connect(wet);
-    wet.connect(audioCtx.destination);
-  }
-  audioCtx.resume();
-  musicOn = true;
-  var btn = $("musicBtn");
-  if (btn) {
-    btn.textContent = "❚❚";
-    btn.setAttribute("aria-label", "Pause music");
-  }
-  if (!musicTimer) {
-    playBar();
-    musicTimer = setInterval(playBar, 1150);
+  if (!cfg.music || !bgAudio) return;
+  var p = bgAudio.play();
+  if (p && typeof p.then === "function") {
+    p.then(function () {
+      musicOn = true;
+      updateMusicBtn();
+    }).catch(function () {
+      musicOn = false;
+      updateMusicBtn();
+    });
+  } else {
+    musicOn = true;
+    updateMusicBtn();
   }
 }
 
 function stopMusic() {
   musicOn = false;
-  clearInterval(musicTimer);
-  musicTimer = null;
-  if (audioCtx) audioCtx.suspend();
-  var btn = $("musicBtn");
-  if (btn) {
-    btn.textContent = "♪";
-    btn.setAttribute("aria-label", "Play music");
-  }
+  if (bgAudio) bgAudio.pause();
+  updateMusicBtn();
 }
 
 on("musicBtn", "click", function () {
@@ -645,7 +614,7 @@ on("musicBtn", "click", function () {
     stopMusic();
   } else {
     if (!cfg.music) {
-      toast("Music editor se ON karein (Edit → Music)");
+      toast("Music OFF hai (js/script.js mein music: true karein)");
       return;
     }
     startMusic();
