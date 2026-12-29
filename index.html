@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="data:,">
+  <title>Rimsha &amp; Ayaan — Wedding Invitation</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Great+Vibes&family=Jost:wght@300;400;500;600&family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+
+  <!-- Separate Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="locked">
+
+  <!-- ======================================================================
+       SECTION: FLOATING CONTROLS (Edit, Music, Language Buttons)
+       Is poore block ko remove karne se floating buttons hat jayenge.
+       ====================================================================== -->
+  <!-- <button class="fab" id="editBtn" type="button">✎ Start editing</button> -->
+  <button class="fab" id="musicBtn" type="button" aria-label="Play or pause music">♪</button>
+  <button class="fab" id="langBtn" type="button">🌐 <span id="langLabel">English</span></button>
+  <!-- END: FLOATING CONTROLS -->
+
+
+  <!-- ======================================================================
+       SECTION: COVER / OPENING SCREEN ("Tap to Open")
+       Is poore block ko remove karne se card direct open hoga.
+       ====================================================================== -->
+  <div id="cover" role="button" tabindex="0" aria-label="Tap to open invitation">
+    <img class="cover-img" src="assets/cover-bg.webp" alt="Embossed ivory and gold scalloped arch with dusty pink roses and a gold paisley">
+    <div class="cover-garland" aria-hidden="true"></div>
+    <h1>Tap to Open</h1>
+    <div id="openWrap">
+      <button id="openBtn" type="button">Click to Open</button>
+      <span class="ring" aria-hidden="true"></span>
+    </div>
+  </div>
+  <!-- END: COVER / OPENING SCREEN -->
+
+
+  <main id="main">
+
+    <!-- ====================================================================
+         SECTION 1: HERO (Bismillah, Couple Names, Parents)
+         ==================================================================== -->
+    <section id="hero-section" class="hero">
+      <div class="inner">
+        <div class="bismillah arabic">بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ</div>
+        <div class="divider"><span>✦</span></div>
+        <span class="eyebrow" id="heroEyebrow"></span>
+        <div class="couple">
+          <div class="person">
+            <div class="couple-name" id="brideName">Rimsha</div>
+            <div class="of-label" data-i18n="daughterOf">Daughter of</div>
+            <p class="parents" id="brideParents"></p>
+          </div>
+          <div class="amp">&amp;</div>
+          <div class="person">
+            <div class="couple-name" id="groomName">Ayaan</div>
+            <div class="of-label" data-i18n="sonOf">Son of</div>
+            <p class="parents" id="groomParents"></p>
+          </div>
+        </div>
+        <div class="scroll-cue">
+          <span data-i18n="scroll">Scroll</span>
+          <span class="arrow">⌄</span>
+        </div>
+      </div>
+    </section>
+    <!-- Hero bottom floral garland divider -->
+    <div class="garland" aria-hidden="true"></div>
+    <!-- END: SECTION 1 - HERO -->
+
+
+    <!-- ====================================================================
+         SECTION 2: QURANIC VERSE (Surah Ar-Rum 30:21)
+         ==================================================================== -->
+    <section class="panel on-dark reveal" id="verseSec">
+      <div class="inner">
+        <span class="eyebrow" data-i18n="verseHead">A Blessed Beginning</span>
+        <div style="height:38px"></div>
+        <div class="verse-card">
+          <div class="spark">✦</div>
+          <p class="arabic">وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً</p>
+          <p class="trans">“And among His signs is that He created for you mates from among yourselves, that you may find tranquillity in them; and He placed between you affection and mercy.”</p>
+          <div class="ref">Surah Ar-Rum · 30:21</div>
+        </div>
+      </div>
+    </section>
+    <!-- END: SECTION 2 - QURANIC VERSE -->
+
+
+    <!-- ====================================================================
+         SECTION 3: INTRO / FAMILIES ("Two Hearts, One Dua")
+         ==================================================================== -->
+    <section id="intro-section" class="blush-bg reveal">
+      <div class="inner intro">
+        <span class="eyebrow" data-i18n="together">Together With Their Families</span>
+        <h2 class="title" data-i18n="twoHearts">Two Hearts, One Dua</h2>
+        <div class="underline"></div>
+        <p class="lead" id="introText"></p>
+        <div class="intro-cols">
+          <div>
+            <div class="of-label" data-i18n="theBride">The Bride</div>
+            <div class="who" id="introBride"></div>
+            <p class="parents" id="introBrideParents"></p>
+          </div>
+          <div>
+            <div class="of-label" data-i18n="theGroom">The Groom</div>
+            <div class="who" id="introGroom"></div>
+            <p class="parents" id="introGroomParents"></p>
+          </div>
+        </div>
+        <div class="lockup">
+          <span class="ln" id="lockupBride"></span>
+          <span class="amp">&amp;</span>
+          <span class="ln" id="lockupGroom"></span>
+        </div>
+      </div>
+    </section>
+    <!-- END: SECTION 3 - INTRO / FAMILIES -->
+
+
+    <!-- ====================================================================
+         SECTION 4: SCRATCH TO REVEAL & CALENDAR (Save The Date)
+         ==================================================================== -->
+    <section id="scratch-section" class="reveal">
+      <div class="inner">
+        <span class="eyebrow" data-i18n="saveDate">Save The Date</span>
+        <h2 class="title" id="scratchHeading">Scratch to Reveal</h2>
+        <div class="underline"></div>
+        <div class="scratch-frame">
+          <div class="scratch-box" id="scratchBox">
+            <div class="scratch-under">
+              <div class="sparks">✦ ✦ ✦</div>
+              <div class="big-date" id="revealDate"></div>
+              <div class="ev" id="revealEvent"></div>
+            </div>
+            <canvas id="scratchCanvas" tabindex="0" aria-label="Scratch panel — scratch or press Enter to reveal the date"></canvas>
+          </div>
+        </div>
+        <p class="scratch-caption" id="scratchCaption" data-i18n="scratchHint">Use your finger or cursor to scratch and reveal our special day.</p>
+        <div id="calWrap">
+          <div class="cal">
+            <h4 id="calTitle"></h4>
+            <div class="cal-grid" id="calGrid"></div>
+            <span class="cal-pill" id="calPill"></span>
+          </div>
+          <div class="btn-row cal-actions">
+            <button class="btn" id="icsBtn" type="button" data-i18n="addCal">Add to Calendar</button>
+            <a class="btn outline" id="gcalBtn" href="#" target="_blank" rel="noopener">Google Calendar</a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- END: SECTION 4 - SCRATCH TO REVEAL & CALENDAR -->
+
+
+    <!-- ====================================================================
+         SECTION 5: COUNTDOWN TIMER ("Counting Every Heartbeat")
+         ==================================================================== -->
+    <section id="countdown-section" class="panel count-panel on-dark reveal">
+      <div class="inner">
+        <span class="eyebrow" data-i18n="counting">Counting The Moments</span>
+        <h2 class="title" data-i18n="until">Counting Every Heartbeat</h2>
+        <div class="underline"></div>
+        <div class="count">
+          <div class="unit"><div class="num" id="cdD">0</div><div class="lab" data-i18n="days">Days</div></div>
+          <div class="unit"><div class="num" id="cdH">00</div><div class="lab" data-i18n="hours">Hours</div></div>
+          <div class="unit"><div class="num" id="cdM">00</div><div class="lab" data-i18n="mins">Minutes</div></div>
+          <div class="unit"><div class="num" id="cdS">00</div><div class="lab" data-i18n="secs">Seconds</div></div>
+        </div>
+        <p class="count-note" id="countNote"></p>
+      </div>
+    </section>
+    <!-- END: SECTION 5 - COUNTDOWN TIMER -->
+
+
+    
+
+    <!-- ====================================================================
+         SECTION 7: VENUE & MAP (Banquet Photo, Address, Google Maps)
+         ==================================================================== -->
+    <section id="venue-section" class="blush-bg reveal">
+      <div class="inner venue">
+        <span class="eyebrow" data-i18n="where">Where To Find Us</span>
+        <h2 class="title" data-i18n="venueTitle">The Venue</h2>
+        <div class="underline"></div>
+        <img class="venue-img" src="assets/venue.webp" alt="Elegant wedding banquet hall with gold arches, chandeliers and pink roses">
+        <p class="celebrating" data-i18n="celebratingAt">We'll be celebrating at</p>
+        <h3 id="venueName"></h3>
+        <p class="addr" id="venueAddress"></p>
+        <div class="btn-row">
+          <a class="btn" id="venueMapBtn" href="#" target="_blank" rel="noopener" data-i18n="openMap">Open in Google Maps</a>
+          <button class="btn outline" id="copyAddrBtn" type="button" data-i18n="copyAddr">Copy Address</button>
+        </div>
+      </div>
+    </section>
+    <!-- END: SECTION 7 - VENUE & MAP -->
+
+
+    
+
+    <!-- ====================================================================
+         SECTION 9: DUAS & GIFTS ("Your Presence Is Our Present")
+         ==================================================================== -->
+    <section id="duas-section" class="panel on-dark reveal">
+      <div class="inner">
+        <span class="eyebrow" data-i18n="gifts">A Note On Gifts</span>
+        <h2 class="title" data-i18n="presence">Your Presence Is Our Present</h2>
+        <div class="underline"></div>
+        <div class="dua-cards">
+          <div class="dua-card">
+            <div class="ico">♥</div>
+            <h3 data-i18n="yourDuas">Your Duas</h3>
+            <p data-i18n="duasText">The most precious gift you can give us is your heartfelt dua for a marriage filled with sakinah, mawaddah and rahmah.</p>
+          </div>
+          <div class="dua-card">
+            <div class="ico">☾</div>
+            <h3 data-i18n="yourPresence">Your Presence</h3>
+            <p data-i18n="presenceText">Your company on our special day is the celebration itself. Please come, share our joy, and make the day complete.</p>
+          </div>
+        </div>
+        <div class="divider" style="margin-top:56px"><span>✦</span></div>
+        <p class="dua-arabic arabic">بَارَكَ ٱللَّهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ</p>
+        <p class="dua-trans">“May Allah bless you both, shower His blessings upon you, and unite you in goodness.”</p>
+        <div class="divider"><span>✦</span></div>
+      </div>
+    </section>
+    <!-- END: SECTION 9 - DUAS & GIFTS -->
+
+
+    <!-- ====================================================================
+         SECTION 10: HOSTS & CONTACT ("Hosted By")
+         ==================================================================== -->
+    <section id="hosts-section" class="reveal">
+      <div class="inner">
+        <span class="eyebrow" data-i18n="hostsHead">With Warm Regards</span>
+        <h2 class="title" data-i18n="hostsTitle">Hosted By</h2>
+        <div class="underline"></div>
+        <div class="host-grid" id="hostGrid"></div>
+      </div>
+    </section>
+    <!-- END: SECTION 10 - HOSTS & CONTACT -->
+
+  </main>
+
+
+  <!-- ======================================================================
+       SECTION 11: FOOTER (Couple Names, Hashtag, Closing Note)
+       ====================================================================== -->
+  <footer id="footer-section" class="blush-bg">
+    <span class="eyebrow" data-i18n="withLove">With Love &amp; Duas</span>
+    <div class="foot-names">
+      <span class="fn" id="footBride"></span>
+      <span class="amp">&amp;</span>
+      <span class="fn" id="footGroom"></span>
+    </div>
+    <div class="hash" id="footHash"></div>
+    <div class="foot-line" id="footLine"></div>
+    <p class="closing" data-i18n="closing">We cannot wait to celebrate with you, InshaAllah.</p>
+    <div class="credit" id="footCredit"></div>
+  </footer>
+  <!-- END: SECTION 11 - FOOTER -->
+
+
+  <!-- ======================================================================
+       SECTION 12: LIVE EDITOR DRAWER (Side Panel for Customization)
+       Final guest site se agar editor hatana ho to is block ko remove karein.
+       ====================================================================== -->
+  <!-- <aside id="editor" aria-label="Invitation editor">
+    <header>
+      <div>
+        <h2>Edit Invitation</h2>
+        <small>Naam, date, venue — sab change karein, live preview</small>
+      </div>
+      <button id="closeEditor" type="button" aria-label="Close editor">✕</button>
+    </header>
+    <div id="editorBody">
+      <div id="editorFields"></div>
+      <h3>Theme Colour</h3>
+      <div class="theme-row" id="themeRow">
+        <button type="button" class="theme-swatch" data-theme="gulnaar">
+          <span class="dots"><i style="background:#b03060"></i><i style="background:#e79fbc"></i><i style="background:#c79a3b"></i></span>
+          Gulnaar Pink
+        </button>
+        <button type="button" class="theme-swatch" data-theme="emerald">
+          <span class="dots"><i style="background:#1e7a52"></i><i style="background:#8fc7a5"></i><i style="background:#c79a3b"></i></span>
+          Emerald Gold
+        </button>
+        <button type="button" class="theme-swatch" data-theme="royal">
+          <span class="dots"><i style="background:#2c4f9e"></i><i style="background:#9db4dd"></i><i style="background:#c79a3b"></i></span>
+          Royal Blue
+        </button>
+      </div>
+      <h3>Save &amp; Share</h3>
+      <p class="note">Save karne se aapki settings isi device par reh jayengi. Apni hosted page ka URL neeche likhein, phir Guest Link copy karke WhatsApp par bhejein — guest ko sirf invitation dikhega, editor nahi. URL khaali ho to sirf guest code copy hoga, jo apne page URL ke akhir mein lagana hai.</p>
+      <div class="ed-field">
+        <label>Your Hosted Page URL (guest link ke liye)</label>
+        <input id="siteUrlInput" type="url" placeholder="https://your-site.com/invitation">
+      </div>
+      <div class="ed-actions">
+        <button class="btn full" id="saveBtn" type="button">💾 Save Changes</button>
+        <button class="btn full" id="guestLinkBtn" type="button">🔗 Copy Guest Link (WhatsApp ke liye)</button>
+        <button class="btn outline" id="exportBtn" type="button">⬇ Export JSON</button>
+        <button class="btn outline" id="importBtn" type="button">⬆ Import JSON</button>
+        <input type="file" id="importFile" accept=".json,application/json" hidden>
+        <button class="btn outline full" id="resetBtn" type="button">↺ Reset to Sample</button>
+      </div>
+      <h3>Received RSVPs (is device par)</h3>
+      <div id="rsvpList">Abhi koi RSVP nahi aaya.</div>
+      <div class="ed-actions">
+        <button class="btn outline" id="csvBtn" type="button">⬇ Export RSVP CSV</button>
+        <button class="btn outline" id="clearRsvpBtn" type="button">🗑 Clear RSVPs</button>
+      </div>
+    </div>
+  </aside> -->
+  <!-- END: SECTION 12 - LIVE EDITOR DRAWER -->
+
+
+  <!-- TOAST NOTIFICATION -->
+  <div class="toast" id="toast"></div>
+
+  <!-- Separate JavaScript -->
+  <script src="js/script.js"></script>
+</body>
+</html>
